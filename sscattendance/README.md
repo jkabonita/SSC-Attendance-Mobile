@@ -1,15 +1,31 @@
-# SSC Attendance API and web dashboard
+# Backend: SSC Attendance API and dashboard
 
-This directory contains the PHP backend for SSC Attendance Mobile. Start with the [repository setup guide](../README.md).
+This directory contains the CodeIgniter 4 API and browser-based administration dashboard for [SSC Attendance](../README.md). The root README is the setup guide and documents the API routes, environment settings, checks, and production notes.
 
-~~~sh
+## Quick start
+
+From this directory:
+
+```sh
 composer install
-# Copy .env.example to .env and configure your database.
+```
+
+Copy `.env.example` to `.env`, configure the database, then run:
+
+```sh
 php spark migrate --all
 php spark attendance:admin admin@example.com
 php spark serve --port 8080
-~~~
+```
 
-Composer creates empty runtime directories after installation; it does not create credentials or modify application data. Do not serve this directory directly: the HTTP document root is `public/`.
+The admin command prompts for a password of at least 12 characters. The dashboard and API are served from the `public/` document root. Do not serve the project directory itself. For a physical phone on your trusted LAN, bind the dev server with `php spark serve --host 0.0.0.0 --port 8080` and use the computer's LAN address.
 
-Run `composer test` for the SQLite regression suite and `composer audit` to check installed dependencies. See [API documentation](../docs/API.md) and [migration notes](../docs/MIGRATION.md).
+## Development checks
+
+```sh
+composer validate --no-check-publish
+composer audit
+composer test
+```
+
+See the root [local setup and verification guide](../README.md#run-locally) and the [migration directory](app/Database/Migrations/). Keep real environment files, databases, uploads, and runtime data out of version control.

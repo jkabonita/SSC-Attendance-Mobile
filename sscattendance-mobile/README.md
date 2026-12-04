@@ -1,17 +1,37 @@
-# SSC Attendance client
+# Client: SSC Attendance Mobile
 
-Expo SDK 53, React Native, Expo Router, and TypeScript. Supports a mobile interface and a web export backed by the API in [../sscattendance](../sscattendance).
+The Expo SDK 53 client is built with React Native, TypeScript, and Expo Router. It supports native iOS/Android development and a browser-based web build, using the API in [`../sscattendance/`](../sscattendance/).
 
-Use Node.js 22 or newer. Follow the [full setup guide](../README.md), then:
+For full setup, API, security, and deployment guidance, see the [root README](../README.md).
 
-~~~sh
+## Quick start
+
+Requires Node.js 22 or newer. From this directory:
+
+```sh
 npm ci
-# Copy .env.example to .env and set EXPO_PUBLIC_API_URL.
-npm run web
-~~~
+```
 
-Available checks: `npm run typecheck`, `npm run lint`, `npx expo install --check`, and `npm run build:web`. Format application sources with `npm run format`.
+Copy `.env.example` to `.env` and set `EXPO_PUBLIC_API_URL` to the backend origin, then choose a target:
 
-Remembered sessions use SecureStore on native devices and local storage on web. Non-remembered sessions stay in memory and are cleared on restart. Never put backend passwords or secrets in EXPO_PUBLIC variables.
+```sh
+npm run web       # browser
+npm run android   # Android
+npm run ios       # iOS; requires macOS and Xcode
+```
 
-`metro.config.js` adapts query-string 10's default export for Expo Router 5. Keep this adapter covered by the web export when updating dependencies. Remaining SDK/toolchain audit findings are recorded in [verification notes](../docs/VERIFICATION.md).
+Use `http://10.0.2.2:8080` for the Android emulator. A physical device needs a reachable LAN address or an HTTPS backend. Browser builds may also require adding their origin to the backend's `CORS_ALLOWED_ORIGINS` setting.
+
+## Checks and scripts
+
+```sh
+npm run typecheck
+npm run lint
+npx expo install --check
+npm run build:web
+npm run format
+```
+
+Remembered sessions use SecureStore on native devices and local storage on web. Non-remembered sessions remain in memory and are cleared when the app restarts. Values prefixed with `EXPO_PUBLIC_` are included in the client bundle; never store passwords, database credentials, or private keys there.
+
+The Metro adapter in `metro.config.js` supports the `query-string` 10 import shape used by Expo Router 5. Run the web export after changing Expo, Metro, or query-string dependencies.
